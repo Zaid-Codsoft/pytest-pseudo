@@ -181,3 +181,22 @@ def _env() -> dict[str, str]:
     env["PYTHONPATH"] = os.pathsep.join(p for p in (str(SRC), env.get("PYTHONPATH", "")) if p)
     env["NO_COLOR"] = "1"
     return env
+
+
+def test_every_test_that_runs_a_function_is_mapped(tmp_path: Path) -> None:
+    """Regression: each covering test must be found, not only the first one to run a line."""
+    root = tmp_path / "proj"
+    write_files(
+        root,
+        {
+            "pyproject.toml": '[tool.pytest.ini_options]\npythonpath = ["src"]\n',
+            "src/app/__init__.py": "",
+            "src/app/core.py": "def double(x: int) -> int:\n    return x * 2\n",
+            "tests/test_a.py": "from app.core import double\n\ndef test_weak():\n    double(1)\n",
+            "tests/test_b.py": "from app.core import double\n\ndef test_strong():\n    assert double(2) == 4\n",
+        },
+    )
+    proc, report = run_json(root)
+    fn = report["functions"][0]
+    assert fn["tests"] == ["tests/test_a.py::test_weak", "tests/test_b.py::test_strong"], proc.stdout
+    assert fn["verdict"] == "tested"

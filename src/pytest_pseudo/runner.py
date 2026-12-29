@@ -150,6 +150,10 @@ def run_mapping(root: Path, include: Sequence[str], pytest_args: Sequence[str], 
         {
             "PYTEST_PSEUDO_MAP_OUT": str(out_dir),
             "PYTEST_PSEUDO_INCLUDE": json.dumps(list(include)),
+            # coverage's sys.monitoring core (the default on Python 3.14) records each
+            # line only the first time it runs, so later tests would get no context.
+            # The trace-function core records every test that runs a line.
+            "COVERAGE_CORE": "ctrace",
         }
     )
     proc = subprocess.run(
