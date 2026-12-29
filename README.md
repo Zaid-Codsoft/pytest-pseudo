@@ -262,8 +262,9 @@ or delete existing assertions, and do not add `# pseudo: skip` to silence a find
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports with a small project that reproduces
-the problem are the most useful thing you can send.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+Bug reports with a small project that reproduces the problem are the most useful thing
+you can send. Security issues go through [SECURITY.md](SECURITY.md).
 
 ## License
 

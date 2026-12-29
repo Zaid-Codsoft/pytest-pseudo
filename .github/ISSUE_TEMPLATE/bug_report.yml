@@ -1,0 +1,43 @@
+name: Bug report
+description: pytest-pseudo gave a wrong verdict, crashed, or behaved unexpectedly.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. A small project that reproduces the problem is the fastest way to a fix.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what you expected, and what you got.
+      placeholder: "pytest-pseudo --diff main reports `apply_discount` as PSEUDO, but test_x asserts the exact value."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The function, the test that covers it, and any pytest or pytest-pseudo config.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Terminal output, or the relevant entry from `--json`.
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "Output of: pytest-pseudo --version; python --version; pytest --version"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Linux, macOS, Windows, Other]
+    validations:
+      required: true
