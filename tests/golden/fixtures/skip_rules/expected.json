@@ -1,0 +1,11 @@
+{
+  "expected": {
+    "ignored_by_comment": "skipped",
+    "ignored_by_decorator": "skipped",
+    "already_trivial": "skipped",
+    "Base.run": "skipped",
+    "Base.__repr__": "skipped",
+    "checked": "tested"
+  },
+  "args": []
+}

@@ -1,0 +1,53 @@
+name: pytest-pseudo
+description: Find functions your tests run but would never notice breaking (extreme mutation testing for pytest).
+author: Zaid-Codsoft
+branding:
+  icon: check-circle
+  color: red
+inputs:
+  base:
+    description: Base ref for --diff. Empty means check every function under the configured paths.
+    required: false
+    default: origin/main
+  args:
+    description: Extra arguments for pytest-pseudo.
+    required: false
+    default: ""
+  version:
+    description: pytest-pseudo version to install (empty means the version of this action).
+    required: false
+    default: ""
+  sarif:
+    description: Where to write the SARIF report.
+    required: false
+    default: pytest-pseudo.sarif
+outputs:
+  sarif:
+    description: Path of the SARIF report.
+    value: ${{ inputs.sarif }}
+runs:
+  using: composite
+  steps:
+    - name: Install pytest-pseudo
+      shell: bash
+      env:
+        PSEUDO_VERSION: ${{ inputs.version }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        if [ -n "$PSEUDO_VERSION" ]; then
+          python -m pip install "pytest-pseudo==$PSEUDO_VERSION"
+        else
+          python -m pip install "$ACTION_PATH"
+        fi
+    - name: Run pytest-pseudo
+      shell: bash
+      env:
+        PSEUDO_BASE: ${{ inputs.base }}
+        PSEUDO_ARGS: ${{ inputs.args }}
+        PSEUDO_SARIF: ${{ inputs.sarif }}
+      run: |
+        set -o pipefail
+        diff_args=()
+        if [ -n "$PSEUDO_BASE" ]; then diff_args=(--diff "$PSEUDO_BASE"); fi
+        # shellcheck disable=SC2086
+        python -m pytest_pseudo.cli "${diff_args[@]}" --sarif "$PSEUDO_SARIF" --color $PSEUDO_ARGS

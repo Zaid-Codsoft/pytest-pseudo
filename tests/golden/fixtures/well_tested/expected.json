@@ -1,0 +1,8 @@
+{
+  "expected": {
+    "shout": "tested",
+    "first_even": "tested",
+    "count_words": "tested"
+  },
+  "args": []
+}

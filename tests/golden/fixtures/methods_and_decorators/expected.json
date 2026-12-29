@@ -1,0 +1,12 @@
+{
+  "expected": {
+    "logged": "tested",
+    "Cart.__init__": "tested",
+    "Cart.add": "tested",
+    "Cart.size": "tested",
+    "Cart.tax": "pseudo",
+    "Cart.with_items": "tested",
+    "Cart.total": "tested"
+  },
+  "args": []
+}

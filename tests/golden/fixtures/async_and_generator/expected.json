@@ -1,0 +1,8 @@
+{
+  "expected": {
+    "fetch_total": "tested",
+    "evens": "tested",
+    "chunks": "pseudo"
+  },
+  "args": []
+}

@@ -1,0 +1,9 @@
+- id: pytest-pseudo
+  name: pytest-pseudo
+  description: Find changed functions whose tests would not notice them breaking.
+  entry: pytest-pseudo --diff
+  # Runs in your environment: it has to import your code and run your tests.
+  language: system
+  pass_filenames: false
+  types: [python]
+  stages: [pre-push, manual]

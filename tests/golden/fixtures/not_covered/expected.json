@@ -1,0 +1,7 @@
+{
+  "expected": {
+    "used": "tested",
+    "unused": "not_covered"
+  },
+  "args": []
+}

@@ -1,0 +1,6 @@
+{
+  "expected": {
+    "is_adult": "partial"
+  },
+  "args": []
+}
