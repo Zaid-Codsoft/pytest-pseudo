@@ -193,7 +193,9 @@ def test_every_test_that_runs_a_function_is_mapped(tmp_path: Path) -> None:
             "src/app/__init__.py": "",
             "src/app/core.py": "def double(x: int) -> int:\n    return x * 2\n",
             "tests/test_a.py": "from app.core import double\n\ndef test_weak():\n    double(1)\n",
-            "tests/test_b.py": "from app.core import double\n\ndef test_strong():\n    assert double(2) == 4\n",
+            "tests/test_b.py": (
+                "from app.core import double\n\ndef test_strong():\n    assert double(2) == 4\n"
+            ),
         },
     )
     proc, report = run_json(root)
